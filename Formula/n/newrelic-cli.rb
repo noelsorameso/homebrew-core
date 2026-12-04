@@ -1,8 +1,8 @@
 class NewrelicCli < Formula
   desc "Command-line interface for New Relic"
   homepage "https://github.com/newrelic/newrelic-cli"
-  url "https://github.com/newrelic/newrelic-cli/archive/refs/tags/v0.117.1.tar.gz"
-  sha256 "c0e50831fe301a8d4f6b5e398dbb018e2fe79f720df870eef8313615dce6f0ae"
+  url "https://github.com/newrelic/newrelic-cli/archive/refs/tags/v0.117.4.tar.gz"
+  sha256 "959afebc94672c6e4ae748e95a15c5c6977eea197bb9e7fab66366f725425f88"
   license "Apache-2.0"
   head "https://github.com/newrelic/newrelic-cli.git", branch: "main"
 
@@ -12,12 +12,12 @@ class NewrelicCli < Formula
   end
 
   bottle do
-    manifest_sha256 "5d1732b1c9da5172059162ccfc1a2e800d47a042dbd6b1db3dcef61b56d04991"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b14151802814dc745a189b2aeb295af75c4176cb7c2a0dc64c20eaa3423be903"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0fa87970796dde1fbaffa35f2f5c255cb89ea4c2f59100ce17a0f807e38a754d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3bb8d648c0d0d5c4ff10a8e8f28f51030a2f5937e2e8a477232b3335c1610cb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "addcd14afe6b6212efb4d8bcac2c33aa3c6334a897162bc9f5f96e35e9adf676"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "74e4b7013f48e7edd070bab720517319af3b7674bae056a7f83eb19e684bfe1a"
+    manifest_sha256 "c64da9dd48916c1ff2a7aee3a2feb8d13cc16ef8b4d82a327d5d7d9868943eed"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "87415f7953bc0b9485b74895a2b10c4ace04885926670b87374de5819bbc4857"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e189676dfa6da8a11b1749eb9285c3a6447d023384c8277c97143c9ad3ed5885"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db4edd7c12d28deaef12e37aa81b7b6b5e95b9d4e784aece5a832453eb2a002c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6031c513d08a20114afd9d20452d20587cff471686e2f37337c64f02414aa40c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4043efb1ea268f6dd3c6071fcff5e420c693b2dcc0ffe079a3965301ff2f10ea"
   end
 
   depends_on "go" => :build

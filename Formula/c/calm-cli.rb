@@ -1,22 +1,22 @@
 class CalmCli < Formula
   desc "CLI allows you to interact with the Common Architecture Language Model (CALM)"
   homepage "https://github.com/finos/architecture-as-code/tree/main/cli"
-  url "https://registry.npmjs.org/@finos/calm-cli/-/calm-cli-1.74.2.tgz"
-  sha256 "eae9b0162f0daab4d64651aab3fc9af80559d347fa693c7d33ac25ef4dc6d963"
+  url "https://registry.npmjs.org/@finos/calm-cli/-/calm-cli-1.74.4.tgz"
+  sha256 "59c9e94965675cb716db20f964519f0feac751db64534714822efd8f14a78488"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "dcf0facdec344ac436d4a2da0eb3b5720cf6d6062165d657c6566c031036b0f5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1501235fea78b0e24ae13232a825a17389b15985455c94f2f3e15bf55d8bca67"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1501235fea78b0e24ae13232a825a17389b15985455c94f2f3e15bf55d8bca67"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1501235fea78b0e24ae13232a825a17389b15985455c94f2f3e15bf55d8bca67"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1b045c5520e222274d80c7e8ff42edd9e46a5840eb018f26276616d2395936c7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3fd15f59f8e7ada0b1a2a295a70356076100af8cb40b334d0ebc2cae6c775f80"
+    manifest_sha256 "8375543014e1281684a83563000c58054596714d1002c6389dcba7e72e9ec7ae"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b3a884f9120ff83b65b28d95eb1a79b0672bbe14da5c6a45b18935cce86de319"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b3a884f9120ff83b65b28d95eb1a79b0672bbe14da5c6a45b18935cce86de319"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b3a884f9120ff83b65b28d95eb1a79b0672bbe14da5c6a45b18935cce86de319"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c18f80bc2f042879421ae169581eb839ea02a63053479a718113d6d7023bf5c3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f4e5b37514c78b652d77a245775285103a66b22f1318262e3ef91651866ddf75"
   end
 
   depends_on "node"
 
-  resource "testdata", :test do
+  resource "homebrew-testdata", :test do
     url "https://raw.githubusercontent.com/finos/architecture-as-code/717350bec736a7f931c7c09df6b0b0b56e51612f/calm/getting-started/conference-signup.pattern.json"
     sha256 "26bb2979bb3e8a3a8eea2dfe0bd19aaa374770be61ee42c509c773c2fcc6c063"
   end
@@ -29,7 +29,7 @@ class CalmCli < Formula
   end
 
   test do
-    testpath.install resource("testdata")
+    testpath.install resource("homebrew-testdata")
     system bin/"calm", "generate",
                        "--pattern", "./conference-signup.pattern.json",
                        "--output", "./conference-signup.arch.json"

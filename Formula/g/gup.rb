@@ -1,17 +1,18 @@
 class Gup < Formula
   desc "Update binaries installed by go install"
   homepage "https://github.com/nao1215/gup"
-  url "https://github.com/nao1215/gup/archive/refs/tags/v1.10.5.tar.gz"
-  sha256 "72d6db19284a9c0f5ccbbcceb24b655e6e1c5feb93fcd82edaa2b31eff0e02da"
+  url "https://github.com/nao1215/gup/archive/refs/tags/v1.12.2.tar.gz"
+  sha256 "55931754310b05f7437726d345c224aca6ab2f6fa2fe1630f6f3bcbaed19f300"
   license "Apache-2.0"
   head "https://github.com/nao1215/gup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e589e58f81d271b67f53ff6a725726c847f86910c2a53575ee1aae58f6dcb15e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c0bf474a3faaa2db59db45fc6c65638233cc2d4ac0bdd9e3f3cd6c7ff45e611"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d803b9522038650f21f4a704f832eea5957e4328b809197741b2dafd5598c1c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "865276503cfd1549bd04737fc56e342bf71d3581dd3a65998183d1084185777e"
-    sha256 cellar: :any,                 x86_64_linux:      "fcc7bcff7f4a35b60eb4ec9758400924e39a2fb04d47666e9012391701a6ac6b"
+    manifest_sha256 "feae26d0ac27f42a8a8cf6ca472cbea4611d2c621b642ca9158d56e71a95bf89"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aa8573c806b0f1e4984294d792adf249c871ec25421deea7e5de7bbbba5bd86c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f4f661082e60c498892fa0831a2f3112734136906daff62bc77996a0b75c6adf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "da247d339f7bb5dc6fa7fa07b5c9cb1c16a4919cdbd9b00d0654b58539a771f0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f881589df07401fc771ba50cc2185fc79b204b8211efc16837e764e2a21fa1fc"
+    sha256 cellar: :any,                 x86_64_linux:      "1b21940ebf1df8a988abcf85695db1ef43cca4aa5c753ca2eb0a68798a11adfa"
   end
 
   depends_on "go"

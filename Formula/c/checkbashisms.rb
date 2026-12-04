@@ -1,8 +1,8 @@
 class Checkbashisms < Formula
   desc "Checks for bashisms in shell scripts"
   homepage "https://launchpad.net/ubuntu/+source/devscripts/"
-  url "https://deb.debian.org/debian/pool/main/d/devscripts/devscripts_2.26.16.tar.xz"
-  sha256 "cf7c1cf316da8a6134589044c0e37ccfe2f313a7aad06cf0fdfd669ab6ab4ff5"
+  url "https://deb.debian.org/debian/pool/main/d/devscripts/devscripts_2.26.18.tar.xz"
+  sha256 "d155c986ded158c93ad6cde9951d93330ed3cc66654599ce9a4780c7cdd197f1"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,8 +11,8 @@ class Checkbashisms < Formula
   end
 
   bottle do
-    manifest_sha256 "dae445af1317692ee552a4e7ffc5dac93910109cf97a10d3e6974ddd7dba39f0"
-    sha256 cellar: :any_skip_relocation, all: "6ac82d1e25e4fa00f5ffebf6fc7df0a6d1160b68ec927798328cbe2faee76102"
+    manifest_sha256 "56010a48049f22242fd37c9e9355eb9180712ae0dec651f26605c5ef892b967f"
+    sha256 cellar: :any_skip_relocation, all: "8c2065480ceab130bf1fe63265cd08330bc4bce578800ddfef2b9a238b3d0566"
   end
 
   deny_network_access!

@@ -1,8 +1,8 @@
 class Biosig < Formula
   desc "Tools for biomedical signal processing and data conversion"
   homepage "https://biosig.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/biosig/BioSig%20for%20C_C%2B%2B/src/biosig-4.0.2.src.tar.xz"
-  sha256 "85fce7d2f6985a99967a3f3e89c62080269c893e11d56b75393a499e46dd92ca"
+  url "https://downloads.sourceforge.net/project/biosig/BioSig%20for%20C_C%2B%2B/src/biosig-4.0.4.src.tar.xz"
+  sha256 "9551f85ad8fd25d2e55e3c988f3dd7d025fde80e4e10e2e2f123123dd71e9e46"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Biosig < Formula
   end
 
   bottle do
-    manifest_sha256 "80dc825e0d988c6a6a6219c8b63e62ad2a549d8acc7c7286b512ace479633eff"
-    sha256 cellar: :any, arm64_golden_gate: "a7d080eb8d9398b462919f5d31c720591af4dbf77dd790bdfe195358e7e4a643"
-    sha256 cellar: :any, arm64_tahoe:       "934125beefe1841e4e86a2a9974f4117b45b8c60d171b5ed6a50cb201b0ab6ac"
-    sha256 cellar: :any, arm64_sequoia:     "2dbebf8617c1cb608a9453f1229347c4bc841173ae52fe0de869d867036836ac"
-    sha256 cellar: :any, arm64_linux:       "34faed95b1d799ede08a887ef2ca1796bac9b137cd6185597237d0f3a59ac03c"
-    sha256 cellar: :any, x86_64_linux:      "5744d5d9b4d3918bdf8d988bb7c2191a120beb80c9704417c38ad7406adfea61"
+    manifest_sha256 "faa5b217d27f1e3e7617e0cf741a29d59c0613b74d2969674f56d7581e212c37"
+    sha256 cellar: :any, arm64_golden_gate: "c87c00601aa1f62525a70443a76d3db5148ba623dbde1844f146b34b66d99b73"
+    sha256 cellar: :any, arm64_tahoe:       "e9fb1768b2a2cf14b1ea3e1cba7859c6ad579e63c74b3f7c5c5055098af6b223"
+    sha256 cellar: :any, arm64_sequoia:     "24b897da4c9476de644a273a520f1e481541386524965cc821e8369a643227bb"
+    sha256 cellar: :any, arm64_linux:       "267f5cff061b68e8908903abf610d8993081729b7c710c2434764f49c896693a"
+    sha256 cellar: :any, x86_64_linux:      "3165357d3e540d6569e04656da1b7f54978b4a72d4e139085ca6c1430a33b7d9"
   end
 
   depends_on "gawk" => :build

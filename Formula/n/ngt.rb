@@ -1,8 +1,8 @@
 class Ngt < Formula
   desc "Neighborhood graph and tree for indexing high-dimensional data"
   homepage "https://github.com/NGT-labs/NGT"
-  url "https://github.com/NGT-labs/NGT/archive/refs/tags/v2.8.3.tar.gz"
-  sha256 "38e9783dfba62aee25be22dfca4c587c5da2e9281dda78a8c5f53a2b0fc1c8ca"
+  url "https://github.com/NGT-labs/NGT/archive/refs/tags/v2.9.2.tar.gz"
+  sha256 "860deaf8d4405bec8f3f87b9d042e19e416a78e19bcd6602d8705c3ccb845a84"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Ngt < Formula
   end
 
   bottle do
-    manifest_sha256 "4bc480117adf136ac2fbdc55b9c2ecfd2afbb281110a52b95b7ff78123f55f53"
-    sha256 cellar: :any, arm64_golden_gate: "1970f5f36ebbae45dd3d02275d3db380f62b56e9c1a7daa1805fea0737a1365f"
-    sha256 cellar: :any, arm64_tahoe:       "fa246cb1d7e82d8b0f6c96fcc7a1483caaa96591b201d9e40bf3ebed7053b013"
-    sha256 cellar: :any, arm64_sequoia:     "fc6a89385d4477e2849d50bff74c7a524d5b185bce47b87a8edaeaa2ac453b4c"
-    sha256 cellar: :any, arm64_linux:       "7c8522b9bf45416a831d61723cc05832fae1a1dedb9fce28e7b7461b70e3f60e"
-    sha256 cellar: :any, x86_64_linux:      "77ff6538841cb578a76f0e597c2e43acafef3545d6ee792c5250125dc6b10529"
+    manifest_sha256 "485bdf1481a068da6bb5fd734a764423448c538c2a7fef050f2d8a418b1c8627"
+    sha256 cellar: :any, arm64_golden_gate: "afb47754f127dbeb2d93d1a999ba661c7c0c60f3bbaf3f20dc83328d0b7b2bfa"
+    sha256 cellar: :any, arm64_tahoe:       "1968e9c2675a7437103aa75f534e94beda9e4013642c86957f02df3caf7d1904"
+    sha256 cellar: :any, arm64_sequoia:     "df22119df9dfd9e93fc065a87417201e107971d01be2b1bccead75ec60626d9e"
+    sha256 cellar: :any, arm64_linux:       "f7780239ac5af343516f4bac8dbc20cefbd450292e56d116563e6252c16c31e3"
+    sha256 cellar: :any, x86_64_linux:      "482fa46a601e60dbb080592d86e45e31cbed22fa22c1c0b785aaf99b2b4c4a23"
   end
 
   depends_on "cmake" => :build

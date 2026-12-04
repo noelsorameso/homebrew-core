@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.18",
-      revision: "924cc286cc592f49c481fa84e15fa60dbc75989e"
+      tag:      "v0.40.20",
+      revision: "6d9b5e76be094a2c85afe29a4da29bed4cc2b20b"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
@@ -17,12 +17,12 @@ class Ollama < Formula
   end
 
   bottle do
-    manifest_sha256 "811fea96668959630292bbd123030de5b5636e4a0f51992c857420bafc73dd70"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e364fdfeedd2b02b00615788abf9c36c53f88c4b6e6eac72a17a5d1ec369c26"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "230e204e7ac2f850733efa1def6a4354c0f138ebfaa4dc6aab07568ec6949973"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a09ff62d553e85771014c208a50882fbfbfece8c4a9f88efa651a61fdcbbac59"
-    sha256 cellar: :any,                 arm64_linux:       "f9059d016066e0c7b909922495fb8adbbd71a3082e84a7baab0f2467c3a4abe6"
-    sha256 cellar: :any,                 x86_64_linux:      "6a1d56214165ff160771b58304b85e0a39fdc810433f18e0d00a0ee9f4112d35"
+    manifest_sha256 "4d07a21907f887067fde6d34fe1409cbfc903f2dedf9c0219db9e24f09450ca6"
+    sha256 cellar: :any, arm64_golden_gate: "c6fbd486a894fa09ac2f5f6cae091a2ff396e3972d794d160177750fed829723"
+    sha256 cellar: :any, arm64_tahoe:       "02bf9bddd241527b299c576e3489b6ad5c9ed91ebdf2369c6a843b996c6061cc"
+    sha256 cellar: :any, arm64_sequoia:     "e0bab5000af46e23a3a96db3dd5fc837d34aa9fe7b9c6a67f0171fc9ff446ada"
+    sha256 cellar: :any, arm64_linux:       "2d95bb91a7cc7fc16cab4b97e12b97dae7a5d4edc3991d0e4250b3c7a32a5cd4"
+    sha256 cellar: :any, x86_64_linux:      "2b042b3b92b4062467f8d5583356ff85204a3062702452dd95d33fb20f8201ca"
   end
 
   depends_on "ccache" => :build
@@ -31,7 +31,9 @@ class Ollama < Formula
 
   on_macos do
     on_arm do
+      depends_on "dlpack" => :build
       depends_on "mlx-c" => :no_linkage
+      depends_on "xgrammar" => :build
 
       # Build with the mlx-c 0.8.0 bindings for tagged MLX 0.32.4. Upstream targets a later MLX commit:
       # https://github.com/ollama/ollama/commit/66ab8482e08035a3238dff04a5739c4371c61bfe
@@ -46,8 +48,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b12651",
-        revision: "f5e6915c28f10330885fcb9243a93ae98d3115ab"
+        tag:      "b12910",
+        revision: "6d0716cff4966cb587c758b1c1baec13ee950fcd"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
@@ -68,70 +70,66 @@ class Ollama < Formula
     sha256 "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d"
   end
 
+  # Tiny randomized MLX model for the structured-output test
+  resource "homebrew-test-mlx-config", :test do
+    url "https://huggingface.co/stas/tiny-random-llama-2/resolve/3579d71fd57e04f5a364d824d3a2ec3e913dbb67/config.json"
+    sha256 "9197475bfcc987a4f9361dbc22b33397b101372c137c228b6a6fd7e4adf21622"
+  end
+  resource "homebrew-test-mlx-weights", :test do
+    url "https://huggingface.co/stas/tiny-random-llama-2/resolve/3579d71fd57e04f5a364d824d3a2ec3e913dbb67/model.safetensors"
+    sha256 "852db1b39acb2336abc997440c6f6d6e4ab640f91e5e2aa9e2488d5794159d30"
+  end
+  resource "homebrew-test-mlx-tokenizer", :test do
+    url "https://huggingface.co/stas/tiny-random-llama-2/resolve/3579d71fd57e04f5a364d824d3a2ec3e913dbb67/tokenizer.json"
+    sha256 "0afe36ee1358ce1fa277f4eac935250bb90253ed5c27867eb6ff376ded7d1980"
+  end
+
   # downloads go modules in install and runs a server in test
   deny_network_access! :postinstall
 
   def install
-    # Build llama-server
     llama_source_dir = buildpath/"llama.cpp"
     llama_source_dir.install resource("llama.cpp")
 
-    preset = if OS.mac? && Hardware::CPU.arm?
-      "darwin"
-    else
-      "cpu"
-    end
-
-    args = %W[
-      --preset #{preset}
-      -DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP=#{llama_source_dir}
-      -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON
-      -DCMAKE_INSTALL_RPATH=#{loader_path}
-    ]
-
-    system "cmake", "-S", "llama/server", "-B", "llama-server", *args, *std_cmake_args(install_prefix: libexec)
-    system "cmake", "--build", "llama-server"
-    system "cmake", "--install", "llama-server", "--component", "llama-server"
-
-    # Remove ui app directory
     rm_r("app")
-
     ENV["CGO_ENABLED"] = "1"
-
-    # Silence tens of thousands of SDK warnings
     ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
 
-    ldflags = %W[
-      -X github.com/ollama/ollama/version.Version=#{version}
-      -X github.com/ollama/ollama/server.mode=release
+    args = %W[
+      -DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP=#{llama_source_dir}
+      -DOLLAMA_PAYLOAD_INSTALL_PREFIX=#{libexec}
+      -DOLLAMA_GO_OUTPUT=#{libexec}/ollama
+      -DOLLAMA_VERSION=#{version}
     ]
 
-    mlx_args = []
-
-    # Flags for MLX (Apple silicon only)
     if OS.mac? && Hardware::CPU.arm?
       mlx_rpath = rpath(target: formula_opt_lib("mlx-c"))
-      ldflags << "-extldflags '-Wl,-rpath,#{mlx_rpath}'"
-      mlx_args << "-tags=mlx"
+      args << "-DOLLAMA_GO_EXTRA_LDFLAGS=-extldflags '-Wl,-rpath,#{mlx_rpath}'"
 
       # Generate wrappers from our mlx-c; the vendored headers are newer and declare symbols it lacks
       mlx_headers = buildpath/"mlx/include/mlx"
       rm_r(mlx_headers/"c")
       mlx_headers.install_symlink formula_opt_include("mlx-c")/"mlx/c"
-      system "go", "generate", *mlx_args, "./mlx"
+      system "go", "generate", "-tags=mlx", "./mlx"
+
+      # `mlx` bottles on macOS 26+ carry the NAX (Metal 4) kernels, and the
+      # runner skips `mlx_metal_v4` directories on older systems.
+      metal_dir = if MacOS.version >= :tahoe
+        "mlx_metal_v4"
+      else
+        "mlx_metal_v3"
+      end
+      args += %W[
+        -DOLLAMA_BINARY_MLX_C_LIBRARY=#{formula_opt_lib("mlx-c")}/libmlxc.dylib
+        -DOLLAMA_BINARY_XGRAMMAR_LIBRARY=#{formula_opt_lib("xgrammar")}/libxgrammar.a
+        -DOLLAMA_BINARY_MLX_RUNNER_DIR=#{metal_dir}
+        -DXGRAMMAR_VERSION=v#{Formula["xgrammar"].version}
+      ]
     end
 
-    # Build into libexec so the mlx runner's required `<exe_dir>/lib/ollama/`
-    # sibling can be populated without tripping the non-executables-in-bin audit.
-    system "go", "build", *mlx_args, *std_go_args(ldflags:, output: libexec/"ollama")
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args(install_prefix: libexec)
+    system "cmake", "--build", "build", "--target", "ollama-local"
     bin.install_symlink libexec/"ollama"
-
-    # The mlx runner dlopens MLX libraries from `<exe_dir>/lib/ollama/mlx_*/`.
-    # Using `opt` keeps the link stable across mlx-c version bumps.
-    if OS.mac? && Hardware::CPU.arm?
-      (libexec/"lib/ollama/mlx_metal_v3").mkpath
-      ln_sf formula_opt_lib("mlx-c")/"libmlxc.dylib", libexec/"lib/ollama/mlx_metal_v3/libmlxc.dylib"
-    end
   end
 
   service do
@@ -155,6 +153,8 @@ class Ollama < Formula
   end
 
   test do
+    ENV["OLLAMA_MODELS"] = testpath/"models"
+
     # Avoid compiling Metal shaders during backend discovery and the server test.
     ENV["GGML_METAL_DEVICES"] = "0" if OS.mac?
 
@@ -172,11 +172,28 @@ class Ollama < Formula
 
     # Test MLX (Apple silicon only)
     if OS.mac? && Hardware::CPU.arm?
-      output = shell_output("DYLD_PRINT_LIBRARIES=1 #{bin}/ollama --help 2>&1")
+      output = shell_output("DYLD_PRINT_LIBRARIES=1 #{bin}/ollama --help 2>&1").scrub
       assert_match "libmlxc.dylib", output
       assert_match "libmlx.dylib", output
-    end
 
+      # Structured output on the MLX engine; random weights only produce valid JSON when constrained
+      %w[config weights tokenizer].each do |name|
+        (testpath/"tiny").install resource("homebrew-test-mlx-#{name}")
+      end
+      (testpath/"Modelfile").write "FROM #{testpath}/tiny"
+
+      pid = spawn bin/"ollama", "serve"
+      begin
+        sleep 3
+        system bin/"ollama", "create", "tiny", "-f", testpath/"Modelfile"
+        request = { model: "tiny", prompt: "hi", stream: false, format: { enum: ["ok"] } }
+        response = shell_output("curl -s localhost:#{port}/api/generate -d '#{request.to_json}'")
+        assert_equal '"ok"', JSON.parse(response)["response"]
+      ensure
+        Process.kill "TERM", pid
+        Process.wait pid
+      end
+    end
     testpath.install resource("homebrew-test-model")
 
     require "pty"

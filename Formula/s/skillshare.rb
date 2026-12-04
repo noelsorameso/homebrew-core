@@ -1,18 +1,18 @@
 class Skillshare < Formula
   desc "Sync skills across AI CLI tools"
   homepage "https://skillshare.runkids.cc"
-  url "https://github.com/runkids/skillshare/archive/refs/tags/v0.33.0.tar.gz"
-  sha256 "e1915e192c78e53679995b042d152b6469ce43c785d104b8b15b36e63797b24e"
+  url "https://github.com/runkids/skillshare/archive/refs/tags/v0.37.0.tar.gz"
+  sha256 "c42cff1d77c611e946ba80fa431515ecd28adec178b37b3f7da564329dede019"
   license "MIT"
   head "https://github.com/runkids/skillshare.git", branch: "main"
 
   bottle do
-    manifest_sha256 "43800fbfa00d8cc94ad7f358f670f1496323e0d41b43a723504a96445dd5f8e5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "91a88e64ff40afea467f7fe9f3365c9848b0fe4efb88649a77d5058ee794db5d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91a88e64ff40afea467f7fe9f3365c9848b0fe4efb88649a77d5058ee794db5d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "91a88e64ff40afea467f7fe9f3365c9848b0fe4efb88649a77d5058ee794db5d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a9addddf463ae6a6c2566323af9b3c385c642f98c6c27254fb15cd911168853"
-    sha256 cellar: :any,                 x86_64_linux:      "d725dd5f939175f77945739924c694915d4192b5e7de35c06d4412e88d303a9d"
+    manifest_sha256 "16e8500e9a510d025d600b15114ffa808c8f3a0151713eff32f2c93d07e69020"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6014068ff2a4d869b728f2b631ef86123f2e123cd0c6bc715b92ab88fcea6634"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6014068ff2a4d869b728f2b631ef86123f2e123cd0c6bc715b92ab88fcea6634"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6014068ff2a4d869b728f2b631ef86123f2e123cd0c6bc715b92ab88fcea6634"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "82dd9aa26c3e6f2e221480b1051fc72f4a5b3b13695b53e28d3b67010deb553e"
+    sha256 cellar: :any,                 x86_64_linux:      "36ffae68967ade44ab464a2587235dc457ea9cc40492c934924226ee5633294f"
   end
 
   depends_on "go" => :build

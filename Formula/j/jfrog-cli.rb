@@ -1,8 +1,8 @@
 class JfrogCli < Formula
   desc "Command-line interface for JFrog products"
   homepage "https://docs.jfrog.com/integrations/docs/jfrog-cli"
-  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.134.0.tar.gz"
-  sha256 "4d1f8c4cdb50b735c2c5579feb5e0c026b120970d5069d8c0e090d71fd924243"
+  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.136.0.tar.gz"
+  sha256 "5bef7d2fd1c861733e2746d108482f87336d3c864f9aed8885850a3458c9eceb"
   license "Apache-2.0"
   head "https://github.com/jfrog/jfrog-cli.git", branch: "master"
 
@@ -15,12 +15,12 @@ class JfrogCli < Formula
   end
 
   bottle do
-    manifest_sha256 "45618125aaed4205011f86ddd303d023399a87dbe648638929db290e95c54022"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7e0f806b7441218c13fd19d611fcaa4fd556230d2be648a9b34936ba71c20816"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7e0f806b7441218c13fd19d611fcaa4fd556230d2be648a9b34936ba71c20816"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7e0f806b7441218c13fd19d611fcaa4fd556230d2be648a9b34936ba71c20816"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2799ce85bbdb6d4385563972f44a3cb589ca39e28a86449a3ad85e07d09df530"
-    sha256 cellar: :any,                 x86_64_linux:      "eb30ac286559fadddf33b8dfd4d1c988889b13e23c3343fb452d5124942682fc"
+    manifest_sha256 "dbe902a4ea5cce4fa560e4da9e10248df320b52278b034f82e4e2562ca7d2b56"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d766da590c053d8b22d15521cc55e5e3731057733dcda114aa9276f7fb24e2d8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d766da590c053d8b22d15521cc55e5e3731057733dcda114aa9276f7fb24e2d8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d766da590c053d8b22d15521cc55e5e3731057733dcda114aa9276f7fb24e2d8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "20d50365672628d09ade9f2f1774e455d0fb1a3385d1e9156805a333bf6ec594"
+    sha256 cellar: :any,                 x86_64_linux:      "5ebf907c68238c256b9e6f0eef824788284cba8f8fd8223214ada804399409d9"
   end
 
   depends_on "go" => :build

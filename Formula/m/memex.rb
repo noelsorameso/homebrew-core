@@ -1,18 +1,18 @@
 class Memex < Formula
   desc "Index and search local agent conversation history"
   homepage "https://github.com/nicosuave/memex"
-  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.34.1.tar.gz"
-  sha256 "da80f745becdb2e6ea172a1a7f268b91007afc6d956141cf0f586024ee69d885"
+  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.37.0.tar.gz"
+  sha256 "18dfc58c943012641aa8de5cbbaecf603f11f7cf793b11e180f8ca099b6a20dd"
   license "MIT"
   head "https://github.com/nicosuave/memex.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ee01fbabebf65c9817137260b2abdd70cd3fa0cec0e4c26837ee3075807063bc"
-    sha256 cellar: :any, arm64_golden_gate: "078cffe3ebdb7d48c5f748a23e76d0b35b8ff1bfc55e67420911486f551bbe0a"
-    sha256 cellar: :any, arm64_tahoe:       "b747b0a0120d6b16305dfadddf9635c094ea0f15c2a1aed860b7c633050e7a75"
-    sha256 cellar: :any, arm64_sequoia:     "39b6df7fa817c1a21529966e5c64582b794c6e27e54c9336fe0384b2d4e03b63"
-    sha256 cellar: :any, arm64_linux:       "b2a097cafad551355f36f8e25b508ecfffe254535d50303b2912eb0b7f0b4920"
-    sha256 cellar: :any, x86_64_linux:      "9e6144e5b9260d46513848d7ead73548ab71d492418ca159a09fb39e21cdcb24"
+    manifest_sha256 "c9de4c48ee4d8869dda494114cb5de5b8b9ef03c18768ae11f55d2d6b7cfc254"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd9c1b0d3e864b819a5b5425cd0675405042970be0f5009cfc1081b75f29e039"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5917d148c99f2e24ad363984ba5e05fb419e37d2ed938980a0229d9943d79fae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b6045c54c42101216aca3a11fb62c09fb48d8b32ae3b7599681525dde7eff28e"
+    sha256 cellar: :any,                 arm64_linux:       "43854b52420489a9cddcee7c19bb2f1ed58f81cc2985699b9672d7d32941b1e4"
+    sha256 cellar: :any,                 x86_64_linux:      "2a9a4bd614466992bda2ba59d4598a3ea3fd6404123439cc60b29c26eca6ba7c"
   end
 
   depends_on "pkgconf" => :build
@@ -32,10 +32,9 @@ class Memex < Formula
   end
 
   def install
-    ENV["ORT_LIB_PATH"] = formula_opt_lib("onnxruntime")
-    ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
+    ENV["MEMEX_ORT_DYLIB_PATH"] = formula_opt_lib("onnxruntime")/shared_library("libonnxruntime")
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
-    system "cargo", "install", *std_cargo_args, "--no-default-features"
+    system "cargo", "install", *std_cargo_args(features: "ort-load-dynamic"), "--no-default-features"
   end
 
   service do

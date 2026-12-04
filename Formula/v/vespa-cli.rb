@@ -1,8 +1,8 @@
 class VespaCli < Formula
   desc "Command-line tool for Vespa.ai"
   homepage "https://vespa.ai"
-  url "https://github.com/vespa-engine/vespa/archive/refs/tags/v8.788.13.tar.gz"
-  sha256 "25a7998badfd6f64d2ec403cac94bae5627b6605e603372134d297d243ced1fe"
+  url "https://github.com/vespa-engine/vespa/archive/refs/tags/v8.797.12.tar.gz"
+  sha256 "159802582d739c27e669a0cbb5cde9bfd4e7a178146c5f1157a23780fd88f0c0"
   license "Apache-2.0"
 
   livecheck do
@@ -12,11 +12,12 @@ class VespaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7a104580751c118d6b663ef92cec12c2c2c4a546f40f9e550d41b4a67add15e2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a0923c7dcd5600ef606581eb10f300c50b31090179dd5287c3c208a933b6a9b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32dbf671ad697ca85faba6ec1823dba413c3c90b043c38d6f254332b4fa62742"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0a7b8aa08ad37b1fab8f6cc7b0ef46a0ce2758e76fb1b65f3c1e3d59e304e055"
-    sha256 cellar: :any,                 x86_64_linux:      "3e3683fc297479cde226dfefdf691d6712b851c88ecf18a8f08ac80766c58b8c"
+    manifest_sha256 "1e13b9c3cde3bc632616e3020129e2219f69dbb9d3ec78ce5e075b2ba531b66a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04de386876d824f0d109b8d8f211db9ed9500b70ba4b563558f8234c6a85406d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d734c84b7ec9a8abab2482b3b3d199f4a3d273b44921743855efd725f8cf7df"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a8ff4195f08cb24681b142d10d9b0ffde725712c2bd3bead11b296f62d50372"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "50e962b4f698953f7afafb83898560e1910d796dadb3b8029defc5a43a0e8d04"
+    sha256 cellar: :any,                 x86_64_linux:      "7ace5208ad3d3127ffb0950cac3b8a8fdf1d162b1ddfc74266b624752a2c46a7"
   end
 
   depends_on "go" => :build

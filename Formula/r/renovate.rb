@@ -1,8 +1,8 @@
 class Renovate < Formula
   desc "Automated dependency updates. Flexible so you don't need to be"
   homepage "https://github.com/renovatebot/renovate"
-  url "https://registry.npmjs.org/renovate/-/renovate-44.263.5.tgz"
-  sha256 "3c11570b524ba3be99c496644ae6b3992208ebeca8aca1118a124163bb3975b8"
+  url "https://registry.npmjs.org/renovate/-/renovate-45.12.1.tgz"
+  sha256 "455779badcd94e8f1ae473ffb44c066b9f497cdf64b85287292e133f9f239432"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -10,12 +10,12 @@ class Renovate < Formula
   end
 
   bottle do
-    manifest_sha256 "89931f26e36c5fc3553803f1f1068d75f9967996458aca59feb787b68b1fa1f2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eabe3315412d35a7544dfcca35d0ff487c3ecaff69f18d9f14cd2f617b69daf6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eabe3315412d35a7544dfcca35d0ff487c3ecaff69f18d9f14cd2f617b69daf6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eabe3315412d35a7544dfcca35d0ff487c3ecaff69f18d9f14cd2f617b69daf6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f172184b371d661156a0e9de69be9e00d1b9e99cbcbc9f7b85b89244d8ba5bb2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f172184b371d661156a0e9de69be9e00d1b9e99cbcbc9f7b85b89244d8ba5bb2"
+    manifest_sha256 "9ccb222a521588ded2aab90039a4dbf4d8c7c1a8f4e9d721b83e54b36f355939"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b33898672b990608681639befb29ee186b40c3a94e7ae0fd6dc8572342dd74f8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b33898672b990608681639befb29ee186b40c3a94e7ae0fd6dc8572342dd74f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b33898672b990608681639befb29ee186b40c3a94e7ae0fd6dc8572342dd74f8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd4d93b76b767c0fb15fa57bbd1dc0660c67cfb981444142cb43bb3947386c3f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bd4d93b76b767c0fb15fa57bbd1dc0660c67cfb981444142cb43bb3947386c3f"
   end
 
   depends_on "node"

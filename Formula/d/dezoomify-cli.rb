@@ -1,18 +1,18 @@
 class DezoomifyCli < Formula
   desc "Download zoomable images from museum websites, image galleries, and map viewers"
   homepage "https://dezoomify.ophir.dev"
-  url "https://github.com/dezoomify/dezoomify/archive/refs/tags/26.11.25.tar.gz"
-  sha256 "556b0c421b7a2a53186eded521fe55961e5dfe5e5f705b818a70dd73057d0360"
+  url "https://github.com/dezoomify/dezoomify/archive/refs/tags/26.12.3.tar.gz"
+  sha256 "8f63bdd188932e252793497e99b564e80c7ca3a52d1c8c21cef570692416c17c"
   license "GPL-3.0-or-later"
   head "https://github.com/dezoomify/dezoomify.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a06b8ea8a1fe766dd6eb6a487d609c52738e53329ae388df461a66b409c16110"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d755b7bd507dbd37d856c1deb7c4016a49885eb50d55303aa46f9cdc34c5aafa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fafbacea440a870099348124b954571bdc27a15a530472a498c8d2e812157ba9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9ba5a9b02c749069b5aae667985c2a058914d894397b15381d10a22313da1be6"
-    sha256 cellar: :any,                 arm64_linux:       "1f8e0b68ddba224dc85305fbace7fde428e7bdc68a7de18d00300acd9e1377d7"
-    sha256 cellar: :any,                 x86_64_linux:      "3c250fd78f9c4432ce1f9369da6baaea67bed405d0cb071d3af67a32caafd430"
+    manifest_sha256 "1d5f3aa700464afbe51921b44ac90210ad8d1f543db194d80e235684cdf3d944"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "441ac8364b1b8a093c762eba79074b399d6f5ef640b73751599d0cca7f2cdabc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed502dc17ec217030987411212e511820c426285ad5efb9d0a3ff55854939301"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d71af6bd6c472abdb5d2443b5f1fb5f85853f06e2586f01e9a33319b0418236c"
+    sha256 cellar: :any,                 arm64_linux:       "c87620b613938e50bb5acbb7ab70abc215d69950b631285ba47918d6dd5b20a5"
+    sha256 cellar: :any,                 x86_64_linux:      "0d017530ea1a1522bf1b682917f0f206f95279ecab808c617472feedf380caa3"
   end
 
   depends_on "node" => :build

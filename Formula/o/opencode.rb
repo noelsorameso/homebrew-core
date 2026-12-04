@@ -1,8 +1,8 @@
 class Opencode < Formula
   desc "AI coding agent, built for the terminal"
   homepage "https://opencode.ai"
-  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.4.1.tar.gz"
-  sha256 "ee134e3c1fc1a257eae6e2dd809a81a65d2775784afbbc6faa58bfc1638a5de0"
+  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.4.4.tar.gz"
+  sha256 "2a4015c8328bc3c5a4139c78db4f826e572ee4e9c1ac51f6ac97fc00e72286e8"
   license "MIT"
 
   livecheck do
@@ -12,12 +12,12 @@ class Opencode < Formula
   end
 
   bottle do
-    manifest_sha256 "84edccb39d56837279b1b6504154f63cca924177c4582b16051adb91625ac8d9"
-    sha256 arm64_golden_gate: "e7107c58c4716636b169bd3ba1f52e1e7f8f35873ffce412a40f6cb47d9dae56"
-    sha256 arm64_tahoe:       "c27c1b4a637465e5e90f73d2f138be91f55a8f08453e9b217813a446bbd08d9e"
-    sha256 arm64_sequoia:     "01bd389145b6dd6b076bf21a67cb6e590834031c605a463331c056642db41688"
-    sha256 arm64_linux:       "f129dee5378a124401e2f9b100877dda6d686fb882cba6a0079971c6c3e6c824"
-    sha256 x86_64_linux:      "f2bb44628296f540db5f83fd81b29025c870db8c6871c111f0d1f2f42e873543"
+    manifest_sha256 "f9f379de393161b15ee5db7a48ded75d165c42f285112bf6f268dcd6957b283a"
+    sha256 arm64_golden_gate: "1ea14c9d660ab9e6834c7effea14d97fb515ca6987303c9c285c6fd0ea2751dd"
+    sha256 arm64_tahoe:       "17f78e90daf07372946dd896af8ea0406cd3aa1efbc152f8a7103cc635ba8062"
+    sha256 arm64_sequoia:     "639afe7e81616da5ef5e4e3d081695a074d94ca40e959589ad9bc21617eeb6fe"
+    sha256 arm64_linux:       "49e10879fc7dc433003c2cb83d79168c18db5fcc8d05e7a7b5de42e2561fd5e1"
+    sha256 x86_64_linux:      "196c8fa1a03a873b3e296818c28978d8d80a9be305836af8933339ada0ff78f7"
   end
 
   depends_on "bun" => :build
