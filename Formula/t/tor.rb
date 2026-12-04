@@ -1,9 +1,9 @@
 class Tor < Formula
   desc "Anonymizing overlay network for TCP"
   homepage "https://www.torproject.org/"
-  url "https://dist.torproject.org/tor-0.4.9.17.tar.gz"
-  mirror "https://fossies.org/linux/misc/tor-0.4.9.17.tar.gz"
-  sha256 "ff372c41ee7013557fe5b7acd96c909950b27a7959c59fcb87c02591682fabe2"
+  url "https://dist.torproject.org/tor-0.4.9.18.tar.gz"
+  mirror "https://fossies.org/linux/misc/tor-0.4.9.18.tar.gz"
+  sha256 "d40321e3b9fadd8783e2c9d1606586592f2c65184b1c6e81d1fbe3fd586cdc59"
   # Complete list of licenses:
   # https://gitweb.torproject.org/tor.git/plain/LICENSE
   license all_of: [
@@ -21,7 +21,7 @@ class Tor < Formula
 
   bottle do
     root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
-    sha256 tahoe: "dabbd664719798caef238e35868316307fb5bfb8fb36fd056a0d45aa766f0ccc"
+    sha256 tahoe: "7f28730c2a9f6d06a9c3c718fede5c4a36d954c82b1d77c6b88c659f60a7a24e"
   end
 
   depends_on "pkgconf" => :build
@@ -35,14 +35,13 @@ class Tor < Formula
 
   deny_network_access!
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
-
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --disable-silent-rules
       --sysconfdir=#{etc}
       --localstatedir=#{var}
-      --with-openssl-dir=#{formula_opt_prefix(openssl)}
+      --with-openssl-dir=#{openssl_prefix}
     ]
 
     system "./configure", *args, *std_configure_args
