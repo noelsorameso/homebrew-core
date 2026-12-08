@@ -90,9 +90,7 @@ rust	Formula/r/rust.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	1.99.1	1.100.1
 s2n	Formula/s/s2n.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	1.7.13	1.7.15
 simdjson	Formula/s/simdjson.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	5.1.1	5.4.1
 simdutf	Formula/s/simdutf.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	9.3.3	9.5.1
-sqlite	Formula/s/sqlite.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	3.54.1	3.55.0
 srtp	Formula/s/srtp.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	2.8.1_1	2.8.3
-syncthing	Formula/s/syncthing.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	2.1.7	2.2.0
 tesseract	Formula/t/tesseract.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	5.5.4	5.5.5
 uv	Formula/u/uv.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	0.13.7	0.13.13
 yt-dlp	Formula/y/yt-dlp.rb	2c11a06da8efd46bb09fe63088c3279d2c4782c2	2026.10.26	2026.12.6
