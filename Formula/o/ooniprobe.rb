@@ -12,12 +12,8 @@ class Ooniprobe < Formula
   end
 
   bottle do
-    manifest_sha256 "51985be2967658a1c1fee02462e31d1540c9d360ebaa549f6f6681cb47f28f4d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31452cb0cddac474389a2b6a5455062d450d7c23fbb8220f381aa3f461aae0cc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b2d73c6c941cd763e3207456c78ccde085b34dd9e02661fe113deaf0f2592b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a358f6c53f72dce48d40754f9255635d5eee86471a80c0335d9e79c5e831bda9"
-    sha256 cellar: :any,                 arm64_linux:       "4db8948493284477b26f2321482df107269f6dbf66000c1c7b396bb6257b0a3f"
-    sha256 cellar: :any,                 x86_64_linux:      "ea3fdc6a53bc1c59e5c06134fb8cbed5fae2d08b9c731121fe128b0c774bf391"
+    root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
+    sha256 cellar: :any_skip_relocation, tahoe: "5594adf5bb4bf5e82c7bd61dd15a4946b44d0164d68139f0a0fe4fd8746ef3ec"
   end
 
   depends_on "go" => :build

@@ -1,11 +1,11 @@
 class Go < Formula
   desc "Open source programming language to build simple/reliable/efficient software"
   homepage "https://go.dev/"
-  url "https://go.dev/dl/go1.27.4.src.tar.gz"
-  mirror "https://fossies.org/linux/misc/go1.27.4.src.tar.gz"
-  sha256 "73cfb8571aec0c01177687db87163d46aa20e9779672772891aa17654d9a6099"
+  url "https://go.dev/dl/go1.27.5.src.tar.gz"
+  mirror "https://fossies.org/linux/misc/go1.27.5.src.tar.gz"
+  sha256 "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779"
   license "BSD-3-Clause"
-  compatibility_version 14
+  compatibility_version 15
   head "https://go.googlesource.com/go.git", branch: "master"
 
   livecheck do
@@ -23,7 +23,7 @@ class Go < Formula
 
   bottle do
     root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
-    sha256 cellar: :any_skip_relocation, tahoe: "a50bd842a11d62ac26a67f5160fd895004b01cf2df057ea7879e588017f01ced"
+    sha256 cellar: :any_skip_relocation, tahoe: "99857c166df56b9bdd2234259bd3e2dad916c082a5432a35c35124866771afdc"
   end
 
   on_macos do
