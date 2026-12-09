@@ -1,8 +1,8 @@
 class PythonTkAT314 < Formula
   desc "Python interface to Tcl/Tk"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tgz"
-  sha256 "9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192"
+  url "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz"
+  sha256 "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
   license "Python-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class PythonTkAT314 < Formula
 
   bottle do
     root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
-    sha256 cellar: :any, tahoe: "d0764ec64aa817353f3f15f91d884368832d3b618d8a98eb14e3be9da1d16753"
+    sha256 cellar: :any, tahoe: "d5b90fbe0c75d560c5345512712c1d0f370a0cc694767f862b06b86734272135"
   end
 
   # https://devguide.python.org/versions/#versions
