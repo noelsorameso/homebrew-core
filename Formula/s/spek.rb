@@ -4,11 +4,11 @@ class Spek < Formula
   url "https://github.com/alexkay/spek/releases/download/v0.8.5/spek-0.8.5.tar.xz"
   sha256 "1bccf85a14a01af8f2f30476cbad004e8bf6031f500e562bbe5bbd1e5eb16c59"
   license "GPL-3.0-or-later"
-  revision 9
+  revision 10
 
   bottle do
     root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
-    sha256 cellar: :any, tahoe: "6c1b2c60b3708e5576835c140b046765b248208b99a55f643414439383548c29"
+    sha256 cellar: :any, tahoe: "09e68aef060e122ad88e1a28c9539e7e099bed2cf191e74a78ec2024fd019134"
   end
 
   depends_on "gettext" => :build
