@@ -1,20 +1,21 @@
 class Wxwidgets < Formula
   desc "Cross-platform C++ GUI toolkit"
   homepage "https://www.wxwidgets.org"
-  url "https://github.com/wxWidgets/wxWidgets/releases/download/v3.3.4/wxWidgets-3.3.4.tar.bz2"
-  sha256 "815c16cafa4fcbfcf25c5c0a3418309c62257b8a3b6f91d85a1367a134f98c98"
+  url "https://github.com/wxWidgets/wxWidgets/releases/download/v3.4.0/wxWidgets-3.4.0.tar.bz2"
+  sha256 "e23668b201f7be4379db70006e307414657a1739300c3720f5915947533031f9"
   license "LGPL-2.0-or-later" => { with: "WxWindows-exception-3.1" }
-  compatibility_version 3
+  compatibility_version 4
   head "https://github.com/wxWidgets/wxWidgets.git", branch: "master"
 
   livecheck do
     url :stable
-    strategy :github_latest
+    strategy :github_releases
+    regex(/^v?(\d+\.\d*[02468](?:\.\d+)*)$/i)
   end
 
   bottle do
     root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
-    sha256 cellar: :any, tahoe: "6ec76f9c11a3b0b65ef1fc20815a8dd033284be7efdc0d3c7bdd5254984f50b2"
+    sha256 cellar: :any, tahoe: "bdc954638f6b5d6bfc7d26d26a4fec825b27fea9722c6316122cec23cccd9066"
   end
 
   depends_on "pkgconf" => :build
@@ -45,19 +46,11 @@ class Wxwidgets < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Restore public `wxRibbonBar::AcceptsFocus()` for wxPython
-  patch do
-    url "https://github.com/wxWidgets/wxWidgets/commit/056bf3193a97d470d560b782b9f184017aa0593a.patch?full_index=1"
-    sha256 "467164bda254b801723fbf131f250b596a1fbced1336abb5f613598559397f4b"
-    type :unofficial
-    resolves "https://github.com/wxWidgets/wxWidgets/pull/27203"
-  end
-
   deny_network_access!
 
   def install
     # Remove all bundled libraries excluding `nanosvg` which isn't available as formula
-    %w[catch pcre libwebp].each { |l| rm_r(buildpath/"3rdparty"/l) }
+    rm_r(Dir["3rdparty/*"] - ["3rdparty/nanosvg"])
     %w[expat jpeg png tiff zlib].each { |l| rm_r(buildpath/"src"/l) }
 
     args = [
