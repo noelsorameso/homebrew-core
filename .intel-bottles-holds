@@ -108,6 +108,5 @@ srtp	Formula/s/srtp.rb	c676576655c7f131f7424aaaf09d3b17bd3fb24f	2.8.1_1	2.8.3
 tesseract	Formula/t/tesseract.rb	c676576655c7f131f7424aaaf09d3b17bd3fb24f	5.5.4	5.5.5
 tmux	Formula/t/tmux.rb	c676576655c7f131f7424aaaf09d3b17bd3fb24f	3.8	3.8a
 uv	Formula/u/uv.rb	c676576655c7f131f7424aaaf09d3b17bd3fb24f	0.13.7	0.13.15
-x265	Formula/x/x265.rb	c676576655c7f131f7424aaaf09d3b17bd3fb24f	4.3	4.4
 yt-dlp	Formula/y/yt-dlp.rb	c676576655c7f131f7424aaaf09d3b17bd3fb24f	2026.10.26	2026.12.12
 z3	Formula/z/z3.rb	c676576655c7f131f7424aaaf09d3b17bd3fb24f	5.4.1	5.5.0

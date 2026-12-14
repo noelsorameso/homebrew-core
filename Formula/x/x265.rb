@@ -1,15 +1,15 @@
 class X265 < Formula
   desc "H.265/HEVC encoder"
   homepage "https://github.com/Multicorewareinc/x265"
-  url "https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz"
-  sha256 "83c53e4c8bbb8f1e33ed59e10a7d621d1d7801ca853910c3eb41f038b8ffb121"
+  url "https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz"
+  sha256 "b33b181351b004994cc02a92b4d24f389c2d666caf5edb8a96a43422e0989aee"
   license "GPL-2.0-or-later"
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/Multicorewareinc/x265.git", branch: "master"
 
   bottle do
     root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
-    sha256 cellar: :any, tahoe: "3493f64599c35341cdf2b83a9bb21281a951d62379341fb4f6a85b4bc91e4019"
+    sha256 cellar: :any, tahoe: "e9acc76d47dc7eb36208609c1c3a05713cc97765c9661df163411857db3ac4b8"
   end
 
   depends_on "cmake" => :build
