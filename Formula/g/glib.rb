@@ -3,8 +3,8 @@ class Glib < Formula
 
   desc "Core application library for C"
   homepage "https://docs.gtk.org/glib/"
-  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz"
-  sha256 "edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd"
+  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+  sha256 "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -18,7 +18,7 @@ class Glib < Formula
 
   bottle do
     root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
-    sha256 tahoe: "8693880c97ef6f32008cf9dd47814897496c719372699e281798e5017d5ad263"
+    sha256 tahoe: "0d3cb4ba63921e21e90c02355af0a9da34b2cb6c4b78889868ef5c9dedc89e10"
   end
 
   depends_on "bison" => :build # for gobject-introspection
