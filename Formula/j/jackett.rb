@@ -1,18 +1,18 @@
 class Jackett < Formula
   desc "API Support for your favorite torrent trackers"
   homepage "https://github.com/Jackett/Jackett"
-  url "https://github.com/Jackett/Jackett/archive/refs/tags/v0.25.204.tar.gz"
-  sha256 "36a8bb277054fb4244ee97caeaa93cd480af0b3b86291033e986b6428b9f0608"
+  url "https://github.com/Jackett/Jackett/archive/refs/tags/v0.25.225.tar.gz"
+  sha256 "51042fc2bed45a7c1ea51d84c7e5ea06ca6b37b035c4726a789d7dbf517114d9"
   license "GPL-2.0-only"
   head "https://github.com/Jackett/Jackett.git", branch: "master"
 
   bottle do
-    manifest_sha256 "79d617af1cbaf7c0586cebfc805c38f936d270206d05b1ad95db58449155a7f1"
-    sha256 cellar: :any, arm64_golden_gate: "874838d75f0db73deb1470da7c7358d34cac5cd109bf184fa966aeeb6674e91a"
-    sha256 cellar: :any, arm64_tahoe:       "d4f03e6301a2a08f45f117ff5fb2f4f2cff49466085160af9e8b3e5732a25ace"
-    sha256 cellar: :any, arm64_sequoia:     "867f847854d007be0242c4c5e14b782825e546f8b2969db6e4fd9d60c98e587a"
-    sha256 cellar: :any, arm64_linux:       "d09249a3d0dfe21d42576903bbc9c878fdd903acf681d136e87ad9d9498b10b0"
-    sha256 cellar: :any, x86_64_linux:      "42c210644e5737fdf6188916b0cb551d5f4062e41a55dac26259eb5227aeaf10"
+    manifest_sha256 "2b2e916bbf03668eff96c67d8e7952103f3413a22c64d938db11245c68284ea2"
+    sha256 cellar: :any, arm64_golden_gate: "a90da68f0a1367264734f064c5c290de9e21967ae9aa8b5ceccd89f4d6493c93"
+    sha256 cellar: :any, arm64_tahoe:       "b4d516be96cf8cc91e1f91eaec1e5e98f1ae29e1e1c7c84b439c88fee0c6cf8e"
+    sha256 cellar: :any, arm64_sequoia:     "b1f84c6b2848c12a3a3faee5c19a3cc3a059ff0a71ebfe8626177d6af320c1a1"
+    sha256 cellar: :any, arm64_linux:       "6787fc7567704a18d2396a5fc88e0ddcc4bcfe5d167b90e2fcfb98232901e91c"
+    sha256 cellar: :any, x86_64_linux:      "ef8eefff91857ad7e3f13ecdafe573910a5bcd6afa4e229a6001e3e45ebe520a"
   end
 
   depends_on "dotnet@10"

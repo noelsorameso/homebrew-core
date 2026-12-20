@@ -3,18 +3,18 @@ class PythonSbom < Formula
 
   desc "SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels"
   homepage "https://python-sbom.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/d0/c2/50ded9494732353e12beb1a7ad8d6118f489fb4dc2d2c54d1fcad6ca6a30/python_sbom-0.6.0.tar.gz"
-  sha256 "421c17401046b3eeafb5b46cdac1ff3b5d56664ea63fb2b0155977fe11c54898"
+  url "https://files.pythonhosted.org/packages/a8/31/70b97fdb048047f113280272c655676285e70c62f3af78389af32c515c07/python_sbom-0.7.1.tar.gz"
+  sha256 "8bd026d6f6b15d6c00d7ae8ff853aec50981496e1fb73a171c0f3ec7c29fda95"
   license "MIT"
   head "https://github.com/tox-dev/python-sbom.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6e4b36c6980a372812a33ec63ac2546d68954f65b5702e0ca77f1e9da4ceaefb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68bbcea469a2b8fc8537fe7b6edce93812a93ca3e76e7a3ee8bb24eb50bb205e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "68bbcea469a2b8fc8537fe7b6edce93812a93ca3e76e7a3ee8bb24eb50bb205e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68bbcea469a2b8fc8537fe7b6edce93812a93ca3e76e7a3ee8bb24eb50bb205e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "281b773ff3d9416e03aa3cd25b747021a1a6fae3da1add83b7a72f34bdb6b7ba"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "281b773ff3d9416e03aa3cd25b747021a1a6fae3da1add83b7a72f34bdb6b7ba"
+    manifest_sha256 "b59604d964fd4d3eb391295a72ebb854b13046abb2aa738454594ec8dcd4794f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2809d7dcf249e6ec9be28e7a09aa0f34938ecc6264ba65260fae4bb7cf8a1ec9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2809d7dcf249e6ec9be28e7a09aa0f34938ecc6264ba65260fae4bb7cf8a1ec9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2809d7dcf249e6ec9be28e7a09aa0f34938ecc6264ba65260fae4bb7cf8a1ec9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "431e75d4862e7e620d6fda8d59558eda6ed7757963a5161f160ba22066c4f8a1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "431e75d4862e7e620d6fda8d59558eda6ed7757963a5161f160ba22066c4f8a1"
   end
 
   depends_on "python@3.15"
