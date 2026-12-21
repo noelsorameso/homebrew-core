@@ -112,6 +112,5 @@ tesseract	Formula/t/tesseract.rb	f272ea4e04e403bed5db460e237b602900acb86b	5.5.4	
 tmux	Formula/t/tmux.rb	f272ea4e04e403bed5db460e237b602900acb86b	3.8	3.8a
 uv	Formula/u/uv.rb	f272ea4e04e403bed5db460e237b602900acb86b	0.13.7	0.14.0
 vulkan-headers	Formula/v/vulkan-headers.rb	f272ea4e04e403bed5db460e237b602900acb86b	1.4.363.0	1.4.370.0
-vulkan-loader	Formula/v/vulkan-loader.rb	f272ea4e04e403bed5db460e237b602900acb86b	1.4.363.0	1.4.370.0
 yt-dlp	Formula/y/yt-dlp.rb	f272ea4e04e403bed5db460e237b602900acb86b	2026.10.26	2026.12.12
 z3	Formula/z/z3.rb	f272ea4e04e403bed5db460e237b602900acb86b	5.4.1	5.5.0

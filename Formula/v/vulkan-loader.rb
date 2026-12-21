@@ -1,8 +1,8 @@
 class VulkanLoader < Formula
   desc "Vulkan ICD Loader"
   homepage "https://github.com/KhronosGroup/Vulkan-Loader"
-  url "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "941eff558fc74f248745fb7df367640cf89a8457f216dae498a74ae14b6ba6f7"
+  url "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "9cee8f35624609197e5d9893867bd49b6be2c527099925bf782c916883abaff3"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/Vulkan-Loader.git", branch: "main"
@@ -14,7 +14,7 @@ class VulkanLoader < Formula
 
   bottle do
     root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
-    sha256 cellar: :any, tahoe: "75d1b984e9d1dbfa8d48accbec25e54c3ee03db30c450c993fc88ed5495d6d99"
+    sha256 cellar: :any, tahoe: "e765080f7e1bc006bf8de29a9e3340a2508189e76c4af454374971ac8d894cd0"
   end
 
   depends_on "cmake" => :build
