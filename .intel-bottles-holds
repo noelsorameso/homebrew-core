@@ -43,7 +43,6 @@ hiredis	Formula/h/hiredis.rb	2973948405bf6036a456694c2117cb9b9a87978c	1.5.0	1.5.
 hwloc	Formula/h/hwloc.rb	2973948405bf6036a456694c2117cb9b9a87978c	2.15.0	2.16.0
 imagemagick	Formula/i/imagemagick.rb	2973948405bf6036a456694c2117cb9b9a87978c	7.1.2-35	7.1.2-38
 iperf3	Formula/i/iperf3.rb	2973948405bf6036a456694c2117cb9b9a87978c	3.22	3.22.2
-libarchive	Formula/lib/libarchive.rb	2973948405bf6036a456694c2117cb9b9a87978c	3.8.11	3.8.12
 libgcrypt	Formula/lib/libgcrypt.rb	2973948405bf6036a456694c2117cb9b9a87978c	1.12.4	1.12.5
 libgit2	Formula/lib/libgit2.rb	2973948405bf6036a456694c2117cb9b9a87978c	1.9.7_2	1.9.8
 libheif	Formula/lib/libheif.rb	2973948405bf6036a456694c2117cb9b9a87978c	1.23.7	1.23.7_1
