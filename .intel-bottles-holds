@@ -26,7 +26,6 @@ deno	Formula/d/deno.rb	e52f4bbccaef069007052496bb3f390b897b7481	2.9.8	2.9.10
 expat	Formula/e/expat.rb	e52f4bbccaef069007052496bb3f390b897b7481	2.10.0	2.11.0
 faac	Formula/f/faac.rb	e52f4bbccaef069007052496bb3f390b897b7481	2.2	3.1.2
 faad2	Formula/f/faad2.rb	e52f4bbccaef069007052496bb3f390b897b7481	2.11.4	2.12.1
-fontconfig	Formula/f/fontconfig.rb	e52f4bbccaef069007052496bb3f390b897b7481	2.18.4	2.19.0
 frei0r	Formula/f/frei0r.rb	e52f4bbccaef069007052496bb3f390b897b7481	3.7.1	3.10.0
 ggml	Formula/g/ggml.rb	e52f4bbccaef069007052496bb3f390b897b7481	0.29.0	1.3.0
 gh	Formula/g/gh.rb	e52f4bbccaef069007052496bb3f390b897b7481	2.103.3	2.108.0
@@ -121,7 +120,6 @@ tbb	Formula/t/tbb.rb	e52f4bbccaef069007052496bb3f390b897b7481	2023.2.0	2023.3.0
 tesseract	Formula/t/tesseract.rb	e52f4bbccaef069007052496bb3f390b897b7481	5.5.4	5.5.6
 tmux	Formula/t/tmux.rb	e52f4bbccaef069007052496bb3f390b897b7481	3.8	3.8a
 uv	Formula/u/uv.rb	e52f4bbccaef069007052496bb3f390b897b7481	0.13.7	0.14.0
-vapoursynth	Formula/v/vapoursynth.rb	e52f4bbccaef069007052496bb3f390b897b7481	82	83
 vulkan-headers	Formula/v/vulkan-headers.rb	e52f4bbccaef069007052496bb3f390b897b7481	1.4.363.0	1.4.370.0
 yt-dlp	Formula/y/yt-dlp.rb	e52f4bbccaef069007052496bb3f390b897b7481	2026.10.26	2026.12.12
 z3	Formula/z/z3.rb	e52f4bbccaef069007052496bb3f390b897b7481	5.4.1	5.5.0
