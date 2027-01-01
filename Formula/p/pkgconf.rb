@@ -1,10 +1,10 @@
 class Pkgconf < Formula
   desc "Package compiler and linker metadata toolkit"
   homepage "https://github.com/pkgconf/pkgconf"
-  url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz"
-  mirror "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.11/pkgconf-3.0.11.tar.xz"
-  mirror "http://fresh-center.net/linux/misc/pkgconf-3.0.11.tar.xz"
-  sha256 "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4"
+  url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.12.tar.xz"
+  mirror "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.12/pkgconf-3.0.12.tar.xz"
+  mirror "http://fresh-center.net/linux/misc/pkgconf-3.0.12.tar.xz"
+  sha256 "0f97be8a3e716e5fb8b9269dc66585a5904a51e85086c160d37d4d5f7cd1c2df"
   license "ISC"
   compatibility_version 3
 
@@ -15,7 +15,7 @@ class Pkgconf < Formula
 
   bottle do
     root_url "https://github.com/noelsorameso/intel-bottles/releases/download/bottles"
-    sha256 tahoe: "6e040086c237d6b09070ecbb575d660631172770d1db93fd1a7d1030464fa5c8"
+    sha256 tahoe: "3676a26ec41af73f5b5c0352132bf9587f55dddf3f563eb50cdb9dc476c9cfe1"
   end
 
   head do
