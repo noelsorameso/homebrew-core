@@ -66,7 +66,6 @@ netpbm	Formula/n/netpbm.rb	2ee31ea7b8f10aaedbf125cc0a37456bf6291bfa	10.86.51	10.
 node	Formula/n/node.rb	2ee31ea7b8f10aaedbf125cc0a37456bf6291bfa	26.13.1	26.15.1_3
 nss	Formula/n/nss.rb	2ee31ea7b8f10aaedbf125cc0a37456bf6291bfa	3.133	3.135
 numpy	Formula/n/numpy.rb	2ee31ea7b8f10aaedbf125cc0a37456bf6291bfa	2.5.4	2.6.0
-oh-my-posh	Formula/o/oh-my-posh.rb	2ee31ea7b8f10aaedbf125cc0a37456bf6291bfa	33.7.0	33.7.1
 ooniprobe	Formula/o/ooniprobe.rb	2ee31ea7b8f10aaedbf125cc0a37456bf6291bfa	3.31.1	3.32.0
 openexr	Formula/o/openexr.rb	2ee31ea7b8f10aaedbf125cc0a37456bf6291bfa	3.5.3_1	3.5.5
 openvpn	Formula/o/openvpn.rb	2ee31ea7b8f10aaedbf125cc0a37456bf6291bfa	2.7.9	2.7.10
